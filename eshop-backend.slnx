@@ -1,0 +1,17 @@
+<Solution>
+    <Folder Name="/Aspire/">
+        <Project Path="src/Aspire/AppHost/AppHost.csproj"/>
+        <Project Path="src/Aspire/ServiceDefaults/ServiceDefaults.csproj"/>
+    </Folder>
+    <Folder Name="/BuildingBlocks/">
+        <Project Path="src/BuildingBlocks/BuildingBlocks.Auth/BuildingBlocks.Auth.csproj"/>
+        <Project Path="src/BuildingBlocks/BuildingBlocks.Common/BuildingBlocks.Common.csproj"/>
+        <Project Path="src/BuildingBlocks/BuildingBlocks.Core/BuildingBlocks.Core.csproj"/>
+        <Project Path="src/BuildingBlocks/BuildingBlocks.Database/BuildingBlocks.Database.csproj"/>
+        <Project Path="src/BuildingBlocks/BuildingBlocks.Messaging/BuildingBlocks.Messaging.csproj"/>
+    </Folder>
+    <Folder Name="/Services/"/>
+    <Folder Name="/Services/Users/">
+        <Project Path="src/Services/Users/Users.API/Users.API.csproj"/>
+    </Folder>
+</Solution>
