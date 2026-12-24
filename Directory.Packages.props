@@ -15,6 +15,7 @@
     <PackageVersion Include="Aspire.Azure.Npgsql" Version="17.0.2"/>
     <PackageVersion Include="FirebaseAdmin" Version="3.7.1"/>
     <PackageVersion Include="JasperFx.Aspire" Version="3.38.1"/>
+    <PackageVersion Include="JetBrains.dotCover.Framework" Version="1.0.2"/>
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1"/>
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1"/>
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0"/>
@@ -25,6 +26,7 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0"/>
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0"/>
     <PackageVersion Include="Scalar.AspNetCore" Version="3.6.0"/>
+    <PackageVersion Include="TUnit" Version="1.95.10"/>
     <PackageVersion Include="WolverineFx" Version="7.4.3"/>
     <PackageVersion Include="WolverineFx.Marten" Version="7.4.3"/>
     <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.4.3"/>
