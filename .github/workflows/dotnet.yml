@@ -31,7 +31,14 @@ jobs:
         run: dotnet build --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test --configuration Release --no-build -- --coverage --report-trx
+        run: dotnet test -- --timeout 5m --configuration Release --no-build -- --coverage --report-trx
+
+      - name: Comment PR with results
+        if: always()
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        with:
+          files: ./TestResults/*.trx
+          comment_mode: always
 
       - name: Upload test results
         if: always()
