@@ -29,7 +29,8 @@
     <PackageVersion Include="WolverineFx.Marten" Version="7.4.3"/>
     <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.4.3"/>
     <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.4.3"/>
-
+    <!--    testing packages-->
+    <PackageVersion Include="TUnit.Aspire" Version="1.95.10"/>
     <!--    transitive packages-->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1"/>
     <PackageVersion Include="YamlDotNet" Version="18.1.2"/>

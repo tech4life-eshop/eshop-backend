@@ -14,4 +14,11 @@
     <Folder Name="/Services/Users/">
         <Project Path="src/Services/Users/Users.API/Users.API.csproj"/>
     </Folder>
+    <Folder Name="/Tests/"/>
+    <Folder Name="/Tests/Services/">
+        <Project Path="tests/Services/Services.IntegrationTests/Services.IntegrationTests.csproj"/>
+    </Folder>
+    <Folder Name="/Tests/Users/">
+        <Project Path="tests/Users/Users.IntegrationTests/Users.IntegrationTests.csproj"/>
+    </Folder>
 </Solution>
