@@ -3,6 +3,7 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <UserSecretsId>e623324d-4e8f-45fc-b18b-4799dfd43138</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

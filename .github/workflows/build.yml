@@ -1,19 +1,21 @@
-name: .NET
+name: Build and test
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  workflow_call:
+    inputs:
+      configuration:
+        description: Build configuration
+        type: string
+        default: Release
 
 jobs:
   build:
-
+    name: Build and test
     runs-on: ubuntu-latest
 
     env:
       NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
-    
+
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -28,10 +30,10 @@ jobs:
         run: dotnet restore --locked-mode
 
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build --configuration ${{ inputs.configuration }} --no-restore
 
       - name: Test
-        run: dotnet test --configuration Release --no-build -- --coverage --report-trx
+        run: dotnet test --configuration ${{ inputs.configuration }} --no-build -- --coverage --report-trx
 
       - name: Upload test results
         if: always()
@@ -46,21 +48,3 @@ jobs:
         with:
           name: coverage
           path: ./TestResults/*.coverage
-  
-  publish-results:
-    name: Publish Test Results
-    needs: build
-    runs-on: ubuntu-latest
-    if: always()
-    
-    steps:
-      - name: Download all test results
-        uses: actions/download-artifact@v8.0.2
-        with:
-          pattern: test-results-*
-          path: ./TestResults
-
-      - name: Publish test results
-        uses: EnricoMi/publish-unit-test-result-action@v2
-        with:
-          files: ./TestResults/**/*.trx

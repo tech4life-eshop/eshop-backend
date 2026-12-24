@@ -20,5 +20,6 @@
     </Folder>
     <Folder Name="/Tests/Users/">
         <Project Path="tests/Users/Users.IntegrationTests/Users.IntegrationTests.csproj"/>
+        <Project Path="tests/Users/Users.UnitTests/Users.UnitTests.csproj"/>
     </Folder>
 </Solution>
