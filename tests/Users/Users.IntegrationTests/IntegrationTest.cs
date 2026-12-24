@@ -4,6 +4,10 @@ namespace Users.IntegrationTests;
 
 public class AppFixture : AspireFixture<Projects.AppHost>
 {
+    protected override TimeSpan ResourceTimeout => TimeSpan.FromMinutes(3);
+
+    protected override IEnumerable<string> ResourcesToRemove() => ["api-gateway-mobile"];
+
     protected override void ConfigureBuilder(IDistributedApplicationTestingBuilder builder)
     {
         builder.Services.ConfigureHttpClientDefaults(clientBuilder =>
