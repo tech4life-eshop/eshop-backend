@@ -6,7 +6,7 @@ public class AppFixture : AspireFixture<Projects.AppHost>
 {
     protected override TimeSpan ResourceTimeout => TimeSpan.FromMinutes(3);
 
-    protected override IEnumerable<string> ResourcesToRemove() => ["api-gateway-mobile"];
+    protected override IEnumerable<string> ResourcesToRemove() => ["api-gateway-mobile", "pgWeb", "pgadmin"];
 
     protected override void ConfigureBuilder(IDistributedApplicationTestingBuilder builder)
     {

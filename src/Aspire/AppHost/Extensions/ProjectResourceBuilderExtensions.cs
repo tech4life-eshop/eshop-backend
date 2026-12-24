@@ -9,7 +9,12 @@ internal static class DotnetProjectResourceBuilderExtensions
         var users = builder
             .AddDotnetProject("users-api", "../../Services/Users/Users.API/Users.API.csproj")
             .WithConnections([databases.UsersDb, rabbitmq])
-            .WithHttpHealthCheck("/health");
+            .WithHttpHealthCheck("/health")
+            .WithEnvironment("Firebase:ProjectId", builder.Configuration["Firebase:ProjectId"])
+            .WithEnvironment("Firebase:GOOGLE_APPLICATION_CREDENTIALS",
+                builder.Configuration["Firebase:GOOGLE_APPLICATION_CREDENTIALS"])
+            .WithEnvironment("Auth:Authority", builder.Configuration["Auth:Authority"])
+            .WithEnvironment("Auth:Audience", builder.Configuration["Auth:Audience"]);
 
         return new DotnetProjectResources(users);
     }
