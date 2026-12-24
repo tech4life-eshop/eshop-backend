@@ -10,6 +10,9 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
+    
+    permissions:
+      pull-requests: write  # Required to comment on PRs
 
     env:
       NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
