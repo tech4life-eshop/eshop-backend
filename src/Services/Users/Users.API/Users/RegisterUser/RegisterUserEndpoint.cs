@@ -2,8 +2,6 @@ namespace Users.API.Users.RegisterUser;
 
 public record RegisterUserRequest(AccountType AccountType, string FirstName, string LastName);
 
-public record RegisterUserResponse(Guid Id);
-
 public static class RegisterUserEndpoint
 {
     public static RouteGroupBuilder MapRegisterUser(this RouteGroupBuilder group)
@@ -16,8 +14,8 @@ public static class RegisterUserEndpoint
         return group;
     }
 
-    private static async Task<Results<Created<RegisterUserResponse>, Ok<RegisterUserResponse>>> HandleAsync(
-        RegisterUserRequest request, ICurrentUser currentUser, IMessageBus bus, CancellationToken ct)
+    private static async Task<Results<Created<UserDto>, Ok<UserDto>>> HandleAsync(RegisterUserRequest request,
+        ICurrentUser currentUser, IMessageBus bus, CancellationToken ct)
     {
         var command = new RegisterUserCommand(
             currentUser.ExternalId,
@@ -29,8 +27,8 @@ public static class RegisterUserEndpoint
 
         var result = await bus.InvokeAsync<RegisterUserResult>(command, ct);
 
-        var response = new RegisterUserResponse(result.Id);
+        var user = result.User.ToDto();
 
-        return result.Created ? TypedResults.Created("/users/me", response) : TypedResults.Ok(response);
+        return result.Created ? TypedResults.Created("/api/users/me", user) : TypedResults.Ok(user);
     }
 }

@@ -1,4 +1,8 @@
 <Solution>
+    <Folder Name="/ApiGateways/"/>
+    <Folder Name="/ApiGateways/Mobile/">
+        <Project Path="src/ApiGateways/Mobile/Mobile.Gateway/Mobile.Gateway.csproj"/>
+    </Folder>
     <Folder Name="/Aspire/">
         <Project Path="src/Aspire/AppHost/AppHost.csproj"/>
         <Project Path="src/Aspire/ServiceDefaults/ServiceDefaults.csproj"/>

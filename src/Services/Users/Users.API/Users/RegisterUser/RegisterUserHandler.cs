@@ -7,7 +7,7 @@ public record RegisterUserCommand(
     string LastName,
     AccountType AccountType) : ICommand<RegisterUserResult>;
 
-public record RegisterUserResult(Guid Id, bool Created);
+public record RegisterUserResult(AppUser User, bool Created);
 
 public class RegisterUserCommandHandler(IDocumentSession session, IMessageBus bus, IIdentityClaimsWriter claims)
     : ICommandHandler<RegisterUserCommand, RegisterUserResult>
@@ -27,7 +27,7 @@ public class RegisterUserCommandHandler(IDocumentSession session, IMessageBus bu
 
             await claims.SetAppClaimsAsync(existing.ExternalId, existing.Id, existing.Roles, cancellationToken);
 
-            return new RegisterUserResult(existing.Id, false);
+            return new RegisterUserResult(existing, false);
         }
 
         var user = AppUser.Create(command.ExternalId, command.PhoneNumber, command.FirstName, command.LastName,
@@ -48,6 +48,6 @@ public class RegisterUserCommandHandler(IDocumentSession session, IMessageBus bu
 
         await claims.SetAppClaimsAsync(user.ExternalId, user.Id, user.Roles, cancellationToken);
 
-        return new RegisterUserResult(user.Id, true);
+        return new RegisterUserResult(user, true);
     }
 }

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>c917ae79-5c37-4999-a9a9-36a668b382e7</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp"/>
+    <PackageReference Include="Yarp.ReverseProxy" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Aspire/ServiceDefaults/ServiceDefaults.csproj"/>
+    <ProjectReference Include="../../../BuildingBlocks/BuildingBlocks.Auth/BuildingBlocks.Auth.csproj"/>
+  </ItemGroup>
+
+</Project>

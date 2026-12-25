@@ -8,10 +8,10 @@ var rabbitmq = builder.AddRabbitMq();
 // services
 var services = builder.AddProjects(postgres, rabbitmq);
 
-// reverse proxy
-builder.AddYarp("api-gateway-mobile")
-    .WithHostPort(9090)
-    .WithSettings(services)
-    .WaitFor(services.Users);
+// gateway
+builder.AddGateway()
+    .WithReference(services.Users).WaitFor(services.Users)
+    .WithHttpHealthCheck("/health")
+    .WithExternalHttpEndpoints();
 
 await builder.Build().RunAsync();
