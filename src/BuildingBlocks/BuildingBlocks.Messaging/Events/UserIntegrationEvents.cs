@@ -2,9 +2,9 @@ namespace BuildingBlocks.Messaging.Events;
 
 public enum AccountType
 {
-    Customer,
-    Store,
-    Driver
+    Customer = 1,
+    Store = 2,
+    Driver = 3
 }
 
 public record UserRegisteredIntegrationEvent : IntegrationEvent

@@ -16,6 +16,17 @@ public static class Extensions
                     {
                         x.Metadata.CreatedAt.Enabled = true;
                         x.Metadata.LastModified.Enabled = true;
+
+                        if (!x.DocumentType.IsAssignableTo(typeof(DocumentMetadata)))
+                        {
+                            return;
+                        }
+
+                        x.Metadata.CreatedAt.Member =
+                            typeof(DocumentMetadata).GetProperty(nameof(DocumentMetadata.CreatedAt))!;
+
+                        x.Metadata.LastModified.Member =
+                            typeof(DocumentMetadata).GetProperty(nameof(DocumentMetadata.LastModified))!;
                     });
                 })
                 .UseLightweightSessions()

@@ -45,6 +45,21 @@ public class AppUser : DocumentMetadata
         FirstName = firstName,
         LastName = lastName,
         AccountType = accountType,
-        Status = accountType is AccountType.Customer ? UserStatus.Active : UserStatus.PendingApproval
+        Status = accountType is AccountType.Customer ? UserStatus.Active : UserStatus.PendingApproval,
+        CreatedAt = DateTimeOffset.UtcNow
     };
+
+    public UserDto ToDto() =>
+        new(Id, FirstName, LastName, DisplayName, PhoneNumber, AccountType, Status, Roles, CreatedAt);
 }
+
+public record UserDto(
+    Guid Id,
+    string FirstName,
+    string LastName,
+    string DisplayName,
+    string PhoneNumber,
+    AccountType AccountType,
+    UserStatus Status,
+    IReadOnlyList<string> Roles,
+    DateTimeOffset CreatedAt);

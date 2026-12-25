@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Users.API.Extensions;
 
 public static class Extensions
@@ -9,6 +11,11 @@ public static class Extensions
         builder.WithOpenApi();
 
         builder.AddAuthentication();
+
+        builder.Services.ConfigureHttpJsonOptions(options =>
+        {
+            options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        });
 
         builder.AddFirebaseAdmin();
 

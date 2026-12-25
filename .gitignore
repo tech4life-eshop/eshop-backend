@@ -58,3 +58,6 @@ TestResult.xml
 .idea/
 *.DotSettings.user
 
+# postamn
+postman
+.postman

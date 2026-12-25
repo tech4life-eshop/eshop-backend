@@ -1,3 +1,4 @@
+using Users.API.Users.GetCurrentUser;
 using Users.API.Users.RegisterUser;
 
 namespace Users.API.Users;
@@ -11,6 +12,7 @@ public static class UsersEndpoints
             .WithTags("Users");
 
         group.MapRegisterUser();
+        group.MapGetCurrentUser();
 
         return app;
     }
